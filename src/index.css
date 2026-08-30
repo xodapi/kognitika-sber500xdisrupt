@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root, [data-theme='dark'] {
+    --background: 240 10% 4%; /* Obsidian Black */
+    --foreground: 240 5% 96%;
+    --card: 240 10% 6%;
+    --card-foreground: 240 5% 96%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 260 90% 70%; /* Neon Violet / Electric Blue Mix */
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 10% 10%;
+    --secondary-foreground: 240 5% 96%;
+    --muted: 240 10% 10%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 260 90% 70%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 346 87% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 10% 12%;
+    --input: 240 10% 12%;
+    --ring: 260 90% 70%;
+    --radius: 1.5rem;
+  }
+
+  [data-theme='light'] {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 98%;
+    --card-foreground: 240 10% 4%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 90%;
+    --secondary-foreground: 240 10% 4%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 85%;
+    --input: 240 5% 85%;
+    --ring: 160 84% 39%;
+    --radius: 1rem;
+  }
+
+  [data-theme='matrix'] {
+    --background: 120 100% 2%;
+    --foreground: 120 100% 50%;
+    --card: 120 100% 5%;
+    --card-foreground: 120 100% 50%;
+    --popover: 120 100% 5%;
+    --popover-foreground: 120 100% 50%;
+    --primary: 120 100% 50%;
+    --primary-foreground: 120 100% 2%;
+    --secondary: 120 100% 10%;
+    --secondary-foreground: 120 100% 50%;
+    --muted: 120 100% 10%;
+    --muted-foreground: 120 100% 30%;
+    --accent: 120 100% 15%;
+    --accent-foreground: 120 100% 50%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 120 100% 2%;
+    --border: 120 100% 20%;
+    --input: 120 100% 20%;
+    --ring: 120 100% 50%;
+    --radius: 1rem;
+  }
+
+  [data-theme='steampunk'] {
+    --background: 30 30% 10%;
+    --foreground: 40 50% 80%;
+    --card: 30 30% 15%;
+    --card-foreground: 40 50% 80%;
+    --popover: 30 30% 15%;
+    --popover-foreground: 40 50% 80%;
+    --primary: 25 70% 50%;
+    --primary-foreground: 30 30% 10%;
+    --secondary: 30 30% 20%;
+    --secondary-foreground: 40 50% 80%;
+    --muted: 30 30% 20%;
+    --muted-foreground: 40 30% 50%;
+    --accent: 25 70% 50%;
+    --accent-foreground: 30 30% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 30 30% 25%;
+    --input: 30 30% 25%;
+    --ring: 25 70% 50%;
+    --radius: 0.5rem;
+  }
+
+  [data-theme='railway'] {
+    --background: 20 10% 10%;
+    --foreground: 30 50% 90%;
+    --card: 20 10% 12%;
+    --card-foreground: 30 50% 90%;
+    --popover: 20 10% 12%;
+    --popover-foreground: 30 50% 90%;
+    --primary: 35 90% 50%;
+    --primary-foreground: 20 10% 10%;
+    --secondary: 20 10% 15%;
+    --secondary-foreground: 30 50% 90%;
+    --muted: 20 10% 15%;
+    --muted-foreground: 30 20% 50%;
+    --accent: 35 90% 50%;
+    --accent-foreground: 20 10% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 10% 18%;
+    --input: 20 10% 18%;
+    --ring: 35 90% 50%;
+    --radius: 0.2rem;
+  }
+
+  [data-theme='nature'] {
+    --background: 140 20% 98%;
+    --foreground: 140 40% 10%;
+    --card: 140 20% 100%;
+    --card-foreground: 140 40% 10%;
+    --popover: 140 20% 100%;
+    --popover-foreground: 140 40% 10%;
+    --primary: 142 76% 36%; /* Vibrant Green */
+    --primary-foreground: 140 20% 98%;
+    --secondary: 140 20% 92%;
+    --secondary-foreground: 140 40% 10%;
+    --muted: 140 20% 90%;
+    --muted-foreground: 140 10% 40%;
+    --accent: 142 76% 36%;
+    --accent-foreground: 140 20% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 20% 88%;
+    --input: 140 20% 88%;
+    --ring: 142 76% 36%;
+    --radius: 1.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  *:focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    min-height: 100%;
+  }
+  html {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+    min-height: 100dvh;
+    overflow-x: clip;
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  #root {
+    min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  html.native-runtime {
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.native-runtime body {
+    overscroll-behavior: none;
+    scrollbar-width: none;
+  }
+  html.native-runtime body::-webkit-scrollbar {
+    display: none;
+  }
+  html.native-runtime button,
+  html.native-runtime [role='button'] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Mobile chrome geometry. The floating bottom nav is fixed, so every scroll
+   container has to reserve exactly this much room or its last control ends up
+   under the nav. Single source of truth for that offset. */
+:root {
+  --mobile-nav-height: 4rem;
+  --mobile-nav-gap: 1.5rem;
+  /* env() needs the 0px fallback: without it the whole calc() is invalid on
+     browsers that do not expose safe-area insets. */
+  --mobile-chrome-offset: calc(
+    var(--mobile-nav-height) + var(--mobile-nav-gap) + env(safe-area-inset-bottom, 0px)
+  );
+}
+
+.pb-mobile-chrome {
+  padding-bottom: calc(var(--mobile-chrome-offset) + 0.75rem);
+}
+
+.mb-mobile-chrome {
+  margin-bottom: calc(var(--mobile-chrome-offset) + 0.75rem);
+}
+
+.bottom-mobile-chrome {
+  bottom: calc(var(--mobile-chrome-offset) + 0.5rem);
+}
+
+@media (min-width: 1024px) {
+  .pb-mobile-chrome {
+    padding-bottom: 2.5rem;
+  }
+
+  .mb-mobile-chrome {
+    margin-bottom: 0;
+  }
+}
+
+/* Square play grid that stays inside the visible area. aspect-ratio keeps the
+   board square, so capping the height also caps the width: the browser does the
+   fitting instead of a hardcoded guess about surrounding chrome height. */
+.play-grid-fit {
+  /* min() on width, not max-height: a height cap alone would leave the box wide
+     and short, and the square cells inside would overflow it. */
+  width: min(100%, 58vh);
+  max-width: 600px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+
+@supports (height: 100dvh) {
+  .play-grid-fit {
+    width: min(100%, 58dvh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .play-grid-fit {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* Decorative motion must yield immediately for users who request reduced
+   motion. Keep state changes and task timing functional, but remove ambient
+   pulses, transforms, and transitions from the shell and trainer surfaces. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

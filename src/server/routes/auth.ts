@@ -1,0 +1,85 @@
+import { Router } from 'express';
+import jwt from 'jsonwebtoken';
+import { validateBody } from '../middleware/validate.ts';
+import { generateBrainId, generatePseudonym } from '../utils/brain-id.ts';
+import { resumeSchema } from '../schemas/auth.ts';
+import { createSafeLogger, safeError } from '../../lib/safe-logger.ts';
+import type { BrainIdentityUser } from '../repositories/auth-repository.ts';
+import { getAuthRepository } from '../infrastructure/container.ts';
+
+const router = Router();
+const JWT_SECRET = process.env.JWT_SECRET!;
+const logger = createSafeLogger('auth-route');
+
+function signBrainToken(user: BrainIdentityUser) {
+  return jwt.sign(
+    {
+      id: user.id,
+      role: user.role,
+      brainId: user.brainId,
+      identity: 'brain',
+    },
+    JWT_SECRET,
+    { expiresIn: '365d' },
+  );
+}
+
+function serializeBrainUser(user: BrainIdentityUser) {
+  const displayName = user.pseudonym || user.name || `Brain ${user.id.slice(0, 8)}`;
+
+  return {
+    id: user.id,
+    name: displayName,
+    brainId: user.brainId,
+    pseudonym: user.pseudonym || displayName,
+    role: user.role,
+    level: user.level,
+    experience: user.experience,
+    rating: user.rating,
+    streakDays: user.streakDays,
+  };
+}
+
+// Анонимные сессии (Brain ID)
+router.post('/brain', async (req, res) => {
+  try {
+    const brainId = generateBrainId();
+    const pseudonym = generatePseudonym(brainId);
+    
+    const user = await getAuthRepository().createBrainUser(brainId, pseudonym);
+
+    const token = signBrainToken(user); 
+    res.json({ 
+      token, 
+      brainId: user.brainId,
+      pseudonym: user.pseudonym,
+      user: serializeBrainUser(user),
+    });
+  } catch (error) {
+    logger.error('Brain session initialization failed', { error: safeError(error) });
+    res.status(500).json({ error: 'Failed to initialize brain session' });
+  }
+});
+
+router.post('/restore', validateBody(resumeSchema), async (req: any, res) => {
+  try {
+    const { brainId } = req.validated.body;
+    const user = await getAuthRepository().findByBrainId(brainId);
+    
+    if (!user) {
+      return res.status(404).json({ error: 'Session not found. Please check your Brain ID.' });
+    }
+
+    const token = signBrainToken(user);
+    res.json({ 
+      token, 
+      brainId: user.brainId,
+      pseudonym: user.pseudonym,
+      user: serializeBrainUser(user),
+    });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to restore brain session' });
+  }
+});
+
+export default router;
